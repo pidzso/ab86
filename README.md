@@ -1,6 +1,6 @@
 # Code and Lean formalization for "A Planar Graph That Needs 2n+2 Grid Lines in a Non-Aligned Drawing"
 
-This repository accompanies the paper "A Planar Graph That Needs 2n+2 Grid Lines in a Non-Aligned Drawing" by Balazs Pejo (`ab86.tex`, `ab86.pdf`). It contains the paper, the program `b7_check.py` that verifies Theorem 1 and generates Tables 1 and 2, the folder `programs` with the two search programs, the census and plane-graph scripts and the result data of Sections 4, 5 and 6, and the Lean 4 formalization of Theorem 1, Lemma 5, Theorem 2 and small cases of Sections 4 and 5 in `lean`. A drawing always means a planar straight-line non-aligned drawing, and the w x h grid has w columns and h rows.
+This repository accompanies the paper "A Planar Graph That Needs 2n+2 Grid Lines in a Non-Aligned Drawing" by Balazs Pejo (`ab86.tex`, `ab86.pdf`; on Hexagon as [hexagon:2612.01225](https://hexagonmath.org/2612.01225)). It contains the paper, the program `b7_check.py` that verifies Theorem 1 and generates Tables 1 and 2, the folder `programs` with the two search programs, the census and plane-graph scripts and the result data of Sections 4, 5 and 6, and the Lean 4 formalization of Theorem 1, Lemma 5, Theorem 2 and small cases of Sections 4 and 5 in `lean`. A drawing always means a planar straight-line non-aligned drawing, and the w x h grid has w columns and h rows.
 
 ## Contents
 
