@@ -1,0 +1,74 @@
+== B7.lean
+SHA-256 6a2c70a0d4046ac505dbc810e417dc395fe7ad56e4fac6f7a56b2bf841ca672d
+start 2026-12-06 (local time, Windows 11, Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+$ lake env lean R/ab86/B7.lean
+'B7.fig2_isDrawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B7.no_drawing_7x8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B7.no_drawing_8x7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B7.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B7.isDrawing_iff_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B7.main_theorem_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit status: 0
+wall time: 1556 s
+peak memory (lean.exe working set): 3.24 GB
+
+== PN3.lean
+SHA-256 83c08b6505c6855100090bac000c4cb5351357f2be225b2289b6902e0755e73f
+start 2026-12-06T13:41:34 (local time, Windows 11, Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+$ lake env lean R/ab86/PN3.lean
+'Grid.lemma5_nested_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.lemma5_drawing_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.lemma5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.theorem2_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.theorem2_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.pn3_no_6x6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.pn3_no_7x7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.pn3_no_8x8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.pn3_no_9x9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.pn3_no_9x10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.pn3_no_10x9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.pn3_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.pn3_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit status: 0
+wall time: 706 s
+peak memory (lean.exe working set): 3.34 GB
+
+== Controls.lean
+SHA-256 38e7b59dda5d413263e683771de303005c0f9b51a98cf980ee2bf7247354e424
+start 2026-12-06T14:00:15 (local time, Windows 11, Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+$ lake env lean R/ab86/Controls.lean
+'Grid.oct_drawing_6x7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.oct_no_6x6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.oct_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t3_0_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t3_simple' does not depend on any axioms
+'Grid.t4_0_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t4_simple' does not depend on any axioms
+'Grid.t5_0_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t5_simple' does not depend on any axioms
+'Grid.t6_0_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t6_1_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t6_simple' does not depend on any axioms
+'Grid.t7_0_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t7_1_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t7_2_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t7_4_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t7_simple' does not depend on any axioms
+'Grid.t8_0_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t8_1_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t8_2_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t8_3_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t8_4_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t8_5_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t8_6_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t8_7_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t8_9_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t8_10_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t8_11_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t8_12_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t8_13_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.t8_simple' does not depend on any axioms
+exit status: 0
+wall time: 386 s
+peak memory (lean.exe working set): 3.53 GB

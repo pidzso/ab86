@@ -1,0 +1,432 @@
+\documentclass[runningheads]{llncs}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{longtable,array}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Bs}{B_7}
+\emergencystretch=1.5em
+\newlength{\tabletwowidth}
+\makeatletter
+\newcommand{\rawinput}{\@@input}
+\makeatother
+
+\begin{document}
+\title{A Planar Graph That Needs \texorpdfstring{$2n+2$}{2n+2} Grid Lines in a Non-Aligned Drawing}
+\titlerunning{A Planar Graph That Needs $2n+2$ Grid Lines}
+\author{Bal\'azs Pej\'o}
+\authorrunning{B. Pej\'o}
+\institute{CrySyS Lab, Budapest University of Technology and Economics, Budapest, Hungary\\
+\email{pejo@crysys.hu}}
+\maketitle
+
+\begin{abstract}
+A non-aligned drawing of a graph places its vertices on grid points so that no two vertices share a row or a column. A drawing on a grid with $w$ columns and $h$ rows uses $w+h$ grid lines, so a graph with $n$ vertices needs at least $2n$. Biedl and Pennarun (2017) noted that no planar graph was known to need more than $2n+1$ grid lines in a planar straight-line non-aligned drawing. We show that the seven-vertex triangulation obtained from $K_4$ by adding a vertex of degree three in three of its faces has no such drawing on the grid with $7$ columns and $8$ rows, nor on the grid with $8$ columns and $7$ rows. It therefore needs $2n+2=16$ grid lines, and $16$ suffice. The proof reduces to $80$ positions of the outer triangle and $77$ positions of one vertex ($11$ point sets with $7$ points each), listed in two tables that can be checked by hand. Exhaustive computer searches show that no triangulation with at most $12$ vertices and no stacked triangulation with at most $14$ vertices needs more than $2n+2$ grid lines. For plane graphs, whose outer face is fixed, the situation is different: the cube of a path with $n$ vertices, with an end triangle as outer face, has a drawing with $2n+\lfloor n/3\rfloor-1$ grid lines; computations show that no drawing uses fewer for $n\le 18$, and we conjecture that this holds for every $n$.
+
+\keywords{Graph drawing \and Non-aligned drawing \and Planar graph \and Grid lines \and Triangulation}
+\end{abstract}
+
+
+\section{Introduction}
+
+Drawing a planar graph with straight-line edges and vertices at the points of a small integer grid is a classical problem. De Fraysseix, Pach and Pollack~\cite{FPP} and Schnyder~\cite{Schnyder} showed that every planar graph with $n$ vertices has a planar straight-line drawing on a grid whose width and height are linear in $n$. If, in addition, no two vertices may share a row or a column, then the grid has at least $n$ rows and $n$ columns, and the $n\times n$ grid is the ideal case.
+
+Auber, Bonichon, Dorbec and Pennarun~\cite{ABDP} called drawings on the $n\times n$ grid with exactly one vertex in each row and each column \emph{rook-drawings}. They showed that among maximal plane graphs (triangulations with a fixed embedding) only the tower graphs, in which two adjacent vertices on the outer face are joined to every vertex of a path, have a planar straight-line rook-drawing, and that every maximal plane graph has a planar rook-drawing in which at most $n-3$ edges have a bend.
+
+Biedl and Pennarun~\cite{BP} kept the condition on rows and columns and enlarged the grid. A drawing in which no two vertices share a row or a column is called \emph{non-aligned}; the term appears earlier in the title of a paper by Alamdari and Biedl~\cite{AB}. Biedl and Pennarun showed that every planar graph has a planar straight-line non-aligned drawing on a grid of quadratic width and height, and on one of width $n$ and cubic height~\cite[Theorems~2 and~4]{BP}. They also showed that the octahedron ($n=6$) has such a drawing on the $6\times 7$ grid, and that this is optimal, since the octahedron has no planar straight-line rook-drawing~\cite[Section~2.3]{BP}. A natural measure of the size of a grid is the number of its rows and columns, its \emph{grid lines}; the octahedron needs $13=2n+1$ of them. On lower bounds, Biedl and Pennarun write that ``no planar graph is known that needs more than $2n+1$ grid-lines in a planar non-aligned drawing''~\cite[Section~4]{BP}.
+
+Let $\Bs$ be the triangulation with seven vertices obtained from $K_4$ by adding, in three of its four faces, a new vertex adjacent to the three vertices of that face (Figure~\ref{fig:b7}). The $w\times h$ grid has $w$ columns and $h$ rows (Section~\ref{sec:def}).
+
+\begin{theorem}\label{thm:main}
+The graph $\Bs$ has no planar straight-line non-aligned drawing on the $7\times 8$ grid, and none on the $8\times 7$ grid. It has such a drawing on the $7\times 9$ grid. Hence a grid on which $\Bs$ has a planar straight-line non-aligned drawing has at least $16=2n+2$ grid lines, and $16$ grid lines suffice.
+\end{theorem}
+
+The theorem holds for every planar embedding of $\Bs$ and every choice of outer face.
+
+The proof in Section~\ref{sec:proof} rests on the vertex of $\Bs$ that is adjacent to all others, the hub. In every drawing, the cyclic order of the neighbours of the hub alternates between the vertices of degree three and the other vertices, and each vertex of degree three that is not on the outer face lies strictly inside the triangle formed by the hub and the two neighbours of that vertex in the cyclic order. On the $7\times 8$ grid, the outer triangle has one of $80$ positions up to vertical translation and the reflections in a vertical and in a horizontal axis; in all but $11$ of them there is no room for four inner vertices in distinct free rows and columns, and each of the $11$ others leaves exactly one point set. In each of these sets every position of the hub fails: either another point lies on a segment from the hub to one of its neighbours, or, for each of the two ways in which the vertices of degree three can alternate around the hub, one of the conditions that these vertices impose is violated.
+
+By Theorem~\ref{thm:main}, $\Bs$ needs more than $2n+1$ grid lines; it is the first planar graph known to do so. Biedl and Pennarun do not say whether the embedding may be chosen; here a planar graph needs $N$ grid lines if it has no drawing, in any embedding, on a grid with fewer (Section~\ref{sec:def}), and in this reading $\Bs$ is a graph of the kind their remark asks for.
+
+Exhaustive computer searches find no graph that needs $2n+3$ grid lines among small triangulations: every triangulation with at most $12$ vertices and every stacked triangulation with at most $14$ vertices has a drawing on the $n\times(n+2)$ grid. The same searches count the triangulations without a drawing on the $n\times(n+1)$ grid; up to $10$ vertices all of them are stacked and contain $\Bs$, but from $11$ vertices on there are others.
+
+For plane graphs the outer face is prescribed, and larger values occur. Auber et al.\ asked whether every plane graph has a planar relaxed rook-drawing, in which each row and each column contains at most one vertex, with a small number of empty rows and columns, and remarked that there was no evidence that even a constant number would not suffice~\cite[Section~6]{ABDP}; this question remains open (Sections~\ref{sec:plane} and~\ref{sec:open}). The cube $P_n^3$ of a path, with an end triangle as outer face, is a nested-triangle graph in the sense of Biedl and Pennarun when $3$ divides $n$. We give a drawing of it with $2n+\lfloor n/3\rfloor-1$ grid lines for every $n$ (Theorem~\ref{thm:upper}), and computations show that no drawing uses fewer for $n\le 18$; with $12$ vertices it thus needs $2n+3$ grid lines and with $18$ vertices $2n+5$. We conjecture that no drawing uses fewer for any $n$ (Conjecture~\ref{conj:nested}); this would show that a constant number of empty rows and columns does not suffice for plane graphs, and it would confirm for this graph the conjecture of Biedl and Pennarun on nested-triangle graphs in drawings of width $n$~\cite[Section~4]{BP}. This part does not bear on Theorem~\ref{thm:main}.
+
+Section~\ref{sec:def} fixes the definitions, and Section~\ref{sec:proof} proves Theorem~\ref{thm:main}; the two tables on which the proof relies are in Appendix~\ref{app:tables}. Section~\ref{sec:comp} reports computations that are not part of the proof: a computer verification of Theorem~\ref{thm:main}, the search in which $\Bs$ was found, and the census of triangulations without a drawing on the $n\times(n+1)$ grid. Section~\ref{sec:plane} treats plane graphs, and Section~\ref{sec:open} concludes with open questions.
+
+\section{Definitions}\label{sec:def}
+
+All graphs are finite and simple, and $n$ denotes the number of vertices. A \emph{plane graph} is a planar graph together with a fixed planar embedding. A \emph{triangulation} is a planar graph to which no edge can be added without losing planarity; for $n\ge 3$ it has $3n-6$ edges, the largest number of edges of a planar graph with $n$ vertices. \emph{Stacking} a vertex in a face of a plane graph whose boundary is a triangle means adding a new vertex inside the face, adjacent to the three vertices of the face. A \emph{stacked triangulation}, also called a \emph{planar $3$-tree}, is a graph obtained from a triangle by repeatedly stacking a vertex in a face.
+
+For positive integers $w$ and $h$, the \emph{$w\times h$ grid} is the set of integer points $(x,y)$ with $0\le x\le w-1$ and $0\le y\le h-1$ (Biedl and Pennarun~\cite{BP} number rows and columns from $1$). Its \emph{columns} are the sets with fixed $x$, and its \emph{rows} the sets with fixed $y$. It has $w+h$ \emph{grid lines}. A \emph{straight-line drawing} of a graph on this grid maps the vertices to distinct grid points and each edge to the closed segment between the points of its end vertices. It is \emph{planar} if two edges meet only in a common end vertex and no vertex lies on an edge that is not incident to it. It is \emph{non-aligned} if no two vertices have the same $x$-coordinate and no two have the same $y$-coordinate. In this paper a \emph{drawing} always means a planar straight-line non-aligned drawing. A graph \emph{needs} $N$ grid lines if every grid on which it has a drawing has at least $N$ grid lines. It \emph{needs exactly} $N$ grid lines if, in addition, it has a drawing on a grid with $N$ grid lines; for a graph with a prescribed outer face (Section~\ref{sec:plane}) these terms refer to drawings with that outer face. A graph with $n$ vertices has a drawing on the $w\times h$ grid only if $w\ge n$ and $h\ge n$.
+
+For points $a,b,c$ we write $ab$ for the closed segment and $abc$ for the triangle with these corners. A point $q$ is \emph{strictly inside} $abc$ if it lies in the interior of the triangle. We write $\mathrm{or}(a,b,q)=(b_x-a_x)(q_y-a_y)-(b_y-a_y)(q_x-a_x)$. It is positive if $a,b,q$ are in counterclockwise order, negative if they are in clockwise order, and zero if they are collinear. The point $q$ is strictly inside a non-degenerate triangle $abc$ if and only if $\mathrm{or}(a,b,q)$, $\mathrm{or}(b,c,q)$ and $\mathrm{or}(c,a,q)$ are nonzero and have the same sign.
+
+\paragraph{The Graph $\Bs$.} The vertices are $0,\dots,6$ and the $15$ edges are
+\[
+01,\ 02,\ 03,\ 12,\ 13,\ 14,\ 15,\ 23,\ 24,\ 25,\ 26,\ 34,\ 36,\ 45,\ 46.
+\]
+The vertices $1,2,3,4$ induce $K_4$; we call them the \emph{$K_4$ vertices}. The vertices $0$, $5$ and $6$ have degree $3$ and are stacked in the faces $123$, $124$ and $234$ of $K_4$, respectively; we call them the \emph{stacked vertices}. The face $134$ of $K_4$ carries no stacked vertex. Vertex $2$ is adjacent to all other vertices; we call it the \emph{hub}. The graph $\Bs$ is planar and has $15=3n-6$ edges, so it is a triangulation. Figure~\ref{fig:drawing} shows a drawing on the $7\times 9$ grid.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[b]{0.33\linewidth}
+\centering
+\begin{tikzpicture}[xscale=0.68,yscale=1.2,
+  kv/.style={circle,draw,fill=white,inner sep=1pt,minimum size=12pt,font=\small},
+  sv/.style={circle,draw,fill=black!20,inner sep=1pt,minimum size=12pt,font=\small}]
+\coordinate (1) at (-2.6,-1.5);
+\coordinate (3) at (2.6,-1.5);
+\coordinate (4) at (0,3.0);
+\coordinate (2) at (0,0.15);
+\coordinate (0) at (0,-0.95);
+\coordinate (5) at (-0.85,0.55);
+\coordinate (6) at (0.85,0.55);
+\draw[thick] (1)--(3)--(4)--(1);
+\draw[thick] (2)--(1) (2)--(3) (2)--(4);
+\draw (0)--(1) (0)--(2) (0)--(3);
+\draw (5)--(1) (5)--(2) (5)--(4);
+\draw (6)--(2) (6)--(3) (6)--(4);
+\foreach \v in {1,2,3,4} \node[kv] at (\v) {$\v$};
+\foreach \v in {0,5,6} \node[sv] at (\v) {$\v$};
+\end{tikzpicture}
+\caption{The graph $\Bs$. The $K_4$ vertices $1,2,3,4$ are white and joined by thick edges; the stacked vertices $0,5,6$ are grey and lie in the faces $123$, $124$ and $234$ of $K_4$.}
+\label{fig:b7}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.62\linewidth}
+\centering
+\begin{tikzpicture}[xscale=1.05,yscale=0.8,
+  kv/.style={circle,draw,fill=white,inner sep=1pt,minimum size=13pt,font=\small},
+  sv/.style={circle,draw,fill=black!20,inner sep=1pt,minimum size=13pt,font=\small}]
+\foreach \x in {0,...,6} \foreach \y in {0,...,8} \fill[black!35] (\x,\y) circle (1.6pt);
+\foreach \x in {0,...,6} \node[below,font=\footnotesize] at (\x,-0.4) {$\x$};
+\foreach \y in {0,...,8} \node[left,font=\footnotesize] at (-0.4,\y) {$\y$};
+\coordinate (0) at (0,0);
+\coordinate (1) at (2,8);
+\coordinate (2) at (6,1);
+\coordinate (3) at (1,3);
+\coordinate (4) at (3,5);
+\coordinate (5) at (4,4);
+\coordinate (6) at (5,2);
+\foreach \a/\b in {0/1,0/2,0/3,1/2,1/3,1/4,1/5,2/3,2/4,2/5,2/6,3/4,3/6,4/5,4/6}
+  \draw (\a)--(\b);
+\foreach \v in {1,2,3,4} \node[kv] at (\v) {$\v$};
+\foreach \v in {0,5,6} \node[sv] at (\v) {$\v$};
+\end{tikzpicture}
+\caption{A drawing of $\Bs$ on the $7\times 9$ grid: vertices $0,\dots,6$ at $(0,0)$, $(2,8)$, $(6,1)$, $(1,3)$, $(3,5)$, $(4,4)$, $(5,2)$. The outer face is $012$. The grid has one row more than the $7\times 8$ grid of Theorem~\ref{thm:main}, so $16$ grid lines suffice.}
+\label{fig:drawing}
+\end{minipage}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+The drawing in Figure~\ref{fig:drawing} shows that the $7\times 9$ grid suffices; its validity can be checked edge by edge. A grid with at most $15$ grid lines on which a graph with $7$ vertices has a drawing is the $7\times 7$, $7\times 8$ or $8\times 7$ grid. The $7\times 7$ grid is contained in the $7\times 8$ grid, and the map $(x,y)\mapsto(y,x)$ turns a drawing on the $8\times 7$ grid into a drawing on the $7\times 8$ grid. It therefore suffices to show that $\Bs$ has no drawing on the $7\times 8$ grid. We identify a vertex with its point when no confusion arises.
+
+\subsection{Faces and the Neighbours of the Hub}
+
+\begin{lemma}\label{lem:faces}
+The graph $\Bs$ is connected, and every vertex of $\Bs$ has degree at least $3$. Let $\Gamma$ be a planar straight-line drawing of $\Bs$.
+\begin{enumerate}
+\item[(i)] Every face of $\Gamma$ is bounded by a $3$-cycle of $\Bs$.
+\item[(ii)] The outer face is bounded by a non-degenerate triangle $T$. Its three vertices, the \emph{corners}, are the only vertices on the boundary of $T$; every other vertex lies strictly inside $T$.
+\item[(iii)] Let $v$ be a vertex, and let $vu$ and $vu'$ be edges that are consecutive in the cyclic order of the edges around $v$. Since $v$ has degree at least $3$, they bound a unique open sector at $v$ that contains no other edge at $v$. Suppose that the points of this sector close to $v$ do not lie in the outer face. Then $uu'$ is an edge, the open triangle $vuu'$ is a face of $\Gamma$, and the angle of the sector is less than $\pi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The first statement can be read off the edge list: the hub is adjacent to all other vertices, the stacked vertices have degree $3$, and the other vertices have degree at least $5$.
+
+(i) $\Gamma$ is a connected plane graph with $n=7$ vertices and $m=15$ edges, so by Euler's formula~\cite[Chapter~4]{Diestel} it has $m-n+2=10$ faces. The \emph{boundary walk} of a face is the closed walk that traverses the boundary of the face; its length is the number of edges it traverses, counted with multiplicity. Every edge is traversed twice in total by the boundary walks, so their lengths sum to $2m=30$. Each length is at least $3$, since $\Bs$ is simple and has more than one edge. Hence every boundary walk has length exactly $3$ and is a $3$-cycle.
+
+(ii) By (i), the outer face is bounded by a $3$-cycle drawn as a triangle $T$; it is non-degenerate, because otherwise one corner would lie on the edge joining the other two. The outer face is a connected unbounded region with boundary $T$, so it is the exterior of $T$, and the whole drawing lies in the closed triangle $T$. A vertex on the boundary of $T$ other than a corner would lie on an edge of $T$.
+
+(iii) The points of the open sector close to $v$ lie in one face, which is incident to $v$; and its boundary is a $3$-cycle through the edges $vu$ and $vu'$, so it is the cycle $vuu'$. By assumption this face is not the outer face, so it is bounded, hence it is the open triangle $vuu'$, whose angle at $v$ is the angle of the sector.
+\end{proof}
+
+The \emph{rotation} of a vertex $v$ in $\Gamma$ is the counterclockwise order of its neighbours around $v$.
+
+\begin{lemma}\label{lem:rot}
+The hub, vertex $2$, is adjacent to all other vertices of $\Bs$. In every planar straight-line drawing of $\Bs$, consecutive neighbours of the hub in its rotation are adjacent, and the rotation of the hub is the cycle $1,0,3,6,4,5$ or its reverse. In this cycle the stacked vertices $0,6,5$ alternate with the $K_4$ vertices $1,3,4$. A stacked vertex is adjacent exactly to the hub and to its two neighbours on this cycle, and these two neighbours are adjacent $K_4$ vertices.
+\end{lemma}
+
+\begin{proof}
+The first and the last two statements can be read off the edge list. Let $u,u'$ be consecutive in the rotation of the hub. If the points of the sector between $2u$ and $2u'$ close to the hub are not in the outer face, $uu'$ is an edge by Lemma~\ref{lem:faces}(iii). Otherwise the boundary of the outer face is a $3$-cycle containing $2u$ and $2u'$, so the hub is a corner, $u,u'$ are the other two corners, and $uu'$ is an edge. So the rotation is a Hamiltonian cycle in the graph $H$ induced by $\{0,1,3,4,5,6\}$, whose edges are $01,03,13,14,15,34,36,45,46$. In $H$ the vertices $0$, $6$ and $5$ have degree $2$, with neighbours $\{1,3\}$, $\{3,4\}$ and $\{4,1\}$. A Hamiltonian cycle uses both edges at a vertex of degree $2$, so it contains the edges $10$, $03$, $36$, $64$, $45$ and $51$. These six edges already form the Hamiltonian cycle $1,0,3,6,4,5$.
+\end{proof}
+
+Lemma~\ref{lem:rot} also follows from Whitney's theorem~\cite{Whitney}: a triangulation with at least four vertices is $3$-connected, so its planar embedding is unique up to reflection and the choice of the outer face.
+
+\begin{lemma}\label{lem:stacked}
+Let $\Gamma$ be a planar straight-line drawing of $\Bs$, let $p$ be the point of the hub, and let $s$ be a stacked vertex whose neighbours on the cycle of Lemma~\ref{lem:rot} are $u$ and $v$.
+\begin{enumerate}
+\item[(i)] If $s$ is not a corner, then $s$ is strictly inside the triangle $puv$.
+\item[(ii)] If $s$ is a corner and the hub is not, then $u$ and $v$ are the other two corners.
+\item[(iii)] If $s$ and the hub are corners, then one of $u,v$, say $v$, is the third corner, and every vertex other than the hub, $s$, $u$ and $v$ is strictly inside the triangle $puv$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The three edges at $s$ go to $u$, $p$ and $v$, and any two of them are consecutive around $s$. By Lemma~\ref{lem:faces}(i), the face that contains the points of the sector between two of them close to $s$ is bounded by the $3$-cycle through these two edges, so the three faces at $s$ are $sup$, $spv$ and $suv$; the edges $up$, $pv$ and $uv$ exist by Lemma~\ref{lem:rot}.
+
+(i) By Lemma~\ref{lem:faces}(ii), $s$ is strictly inside $T$ and is not on the boundary of the outer face, so by Lemma~\ref{lem:faces}(iii) all three sectors at $s$ have angle less than $\pi$. If $s$ were not strictly inside the triangle $puv$, the three directions from $s$ to $p$, $u$ and $v$ would lie in a closed half-plane bounded by a line through $s$, and one of the three sectors would have angle at least $\pi$.
+
+(ii) The outer face is incident to $s$, so it is one of $sup$, $spv$, $suv$. It is not incident to the hub, so it is $suv$.
+
+(iii) The outer face is incident to $s$ and the hub, so it is $sup$ or $spv$; after exchanging the names $u$ and $v$ if necessary, it is $spv$, and the corners are $p$, $s$, $v$. Then $u$ is not a corner and lies strictly inside $T=psv$. The edges $up$, $us$ and $uv$ exist ($u$ and $v$ are adjacent $K_4$ vertices) and divide $T$ into the triangles $psu$, $suv$ and $puv$. The first two are faces, as the points of the two sectors at $s$ inside $T$ close to $s$ are not in the outer face (Lemma~\ref{lem:faces}(iii)), so they contain no vertex. No vertex lies in the relative interior of an edge. Hence every vertex other than $p,s,u,v$ lies in the closed triangle $puv$ but not on its sides $pu$, $uv$ (edges) or $pv$ (an edge of $T$), so it is strictly inside $puv$.
+\end{proof}
+
+\subsection{The Outer Triangle}
+
+Let $\Gamma$ be a drawing of $\Bs$ on the $7\times 8$ grid. Its seven vertices have distinct $x$-coordinates in $\{0,\dots,6\}$, so every column is used. They use seven of the eight rows. After a vertical translation, the drawing lies on the $7\times h$ grid with $h\in\{7,8\}$, and it uses the columns $0$ and $6$ and the rows $0$ and $h-1$. We call the rectangle $[0,6]\times[0,h-1]$ the \emph{box}.
+
+By Lemma~\ref{lem:faces}(ii), each of the four extreme values (smallest and largest $x$, smallest and largest $y$) is attained only at corners, and since the drawing is non-aligned, each is attained by exactly one vertex. Three corners carry four extreme values, so one corner carries two of them. It cannot carry both $x$-extremes or both $y$-extremes, so it carries one of each and is a corner of the box, as in~\cite[proof of Theorem~1]{ABDP}. The reflections $(x,y)\mapsto(6-x,y)$ and $(x,y)\mapsto(x,h-1-y)$ map drawings on the $7\times h$ grid to drawings on the same grid, since they are affine bijections of the grid that preserve rows and columns. Applying one or both, we may assume that $(0,0)$ is a corner of $T$.
+
+The other two corners carry $x=6$ and $y=h-1$. Since the corners have distinct rows and columns, $T$ is of one of two types.
+\begin{itemize}
+\item In \emph{Type~I} the corners are $(0,0)$, $(a,b)$ and $(6,h-1)$ with $1\le a\le 5$ and $1\le b\le h-2$, and $(a,b)$ is not on the line through $(0,0)$ and $(6,h-1)$.
+\item In \emph{Type~II} the corners are $(0,0)$, $(a,h-1)$ and $(6,b)$ with $1\le a\le 5$ and $1\le b\le h-2$; these three points are never collinear, because $6(h-1)>ab$.
+\end{itemize}
+In Type~I, the half-turn $(x,y)\mapsto(6-x,h-1-y)$, which is the composition of the two reflections, swaps $(0,0)$ and $(6,h-1)$ and maps the triangle with corner $(a,b)$ to the one with corner $(6-a,h-1-b)$. Of each such pair we list only the triangle whose corner $(a,b)$ is lexicographically smaller (smaller $x$, and for equal $x$ smaller $y$). No pair is fixed, since $(a,b)=(6-a,h-1-b)$ would give $a=3$ and $b=(h-1)/2$, a point on the line through $(0,0)$ and $(6,h-1)$. In Type~II no further identification is made.
+
+For $h=7$ there are $(25-5)/2=10$ triangles of Type~I (the five points $(i,i)$ are collinear with the corners $(0,0)$ and $(6,6)$) and $25$ of Type~II; for $h=8$ there are $30/2=15$ of Type~I and $30$ of Type~II. This gives $35+45=80$ triangles. In both types we write $c_1=(0,0)$, $c_2$ for the corner with $1\le x\le 5$, and $c_3$ for the corner with $x=6$.
+
+\subsection{Placing the Inner Vertices}
+
+Fix one of the $80$ triangles $T$. The four vertices that are not corners, the \emph{inner} vertices, lie strictly inside $T$. They occupy the four columns not used by corners, called the \emph{free} columns, and four distinct rows not used by corners. A grid point is a \emph{candidate} if it is strictly inside $T$ and its row is not the row of a corner. For a free column $x$, let $Y(x)$ be the set of rows of candidates in column $x$. The inner vertices thus correspond to a choice of one row from $Y(x)$ for each free column $x$, with the four rows distinct.
+
+A \emph{witness} for $T$ is a set $K$ of free columns such that $R=\bigcup_{x\in K}Y(x)$ has fewer than $|K|$ elements. If $T$ has a witness $K$, then the $|K|$ inner vertices in the columns of $K$ would need $|K|$ distinct rows from $R$, which is impossible, so no drawing has outer triangle $T$. Figure~\ref{fig:outer} shows a triangle of each type with a witness.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.7,
+  cor/.style={circle,fill=black,inner sep=0pt,minimum size=5pt},
+  cand/.style={circle,draw,fill=white,inner sep=0pt,minimum size=5pt}]
+\fill[black!10] (4.6,-0.4) rectangle (5.4,7.4);
+\foreach \y in {0,6,7} \draw[densely dashed,black!50] (-0.3,\y)--(6.3,\y);
+\foreach \x in {0,...,6} \foreach \y in {0,...,7} \fill[black!35] (\x,\y) circle (1.4pt);
+\foreach \x in {0,...,6} \node[below,font=\scriptsize] at (\x,-0.45) {$\x$};
+\foreach \y in {0,...,7} \node[left,font=\scriptsize] at (-0.45,\y) {$\y$};
+\draw[thick] (0,0)--(1,6)--(6,7)--cycle;
+\foreach \p in {(0,0),(1,6),(6,7)} \node[cor] at \p {};
+\foreach \p in {(2,3),(2,4),(2,5),(3,4),(3,5),(4,5)} \node[cand] at \p {};
+\node[below,font=\small] at (3,-1.3) {Type I, $T_{41}$};
+\end{tikzpicture}
+\qquad\qquad
+\begin{tikzpicture}[scale=0.7,
+  cor/.style={circle,fill=black,inner sep=0pt,minimum size=5pt},
+  cand/.style={circle,draw,fill=white,inner sep=0pt,minimum size=5pt}]
+\fill[black!10] (0.6,-0.4) rectangle (1.4,7.4);
+\foreach \y in {0,1,7} \draw[densely dashed,black!50] (-0.3,\y)--(6.3,\y);
+\foreach \x in {0,...,6} \foreach \y in {0,...,7} \fill[black!35] (\x,\y) circle (1.4pt);
+\foreach \x in {0,...,6} \node[below,font=\scriptsize] at (\x,-0.45) {$\x$};
+\foreach \y in {0,...,7} \node[left,font=\scriptsize] at (-0.45,\y) {$\y$};
+\draw[thick] (0,0)--(4,7)--(6,1)--cycle;
+\foreach \p in {(0,0),(4,7),(6,1)} \node[cor] at \p {};
+\foreach \p in {(2,2),(2,3),(3,2),(3,3),(3,4),(3,5),(5,2),(5,3)} \node[cand] at \p {};
+\node[below,font=\small] at (3,-1.3) {Type II, $T_{69}$};
+\end{tikzpicture}
+\caption{Two outer triangles on the $7\times 8$ grid, $T_{41}$ and $T_{69}$ of Table~\ref{tab:one}. Corners are black, the rows of the corners are dashed, and candidates are white. The shaded free column ($x=5$ on the left, $x=1$ on the right) contains no candidate: its only grid point strictly inside $T$ lies in the row of a corner. This column alone is a witness.}
+\label{fig:outer}
+\end{figure}
+
+Table~\ref{tab:one} in Appendix~\ref{app:tables} lists the $80$ triangles, numbered $T_1,\dots,T_{80}$. For each it gives either a witness of smallest size or, if there is none, all admissible choices of inner points. Of the $80$ triangles, $69$ have a witness. For $57$ of these the witness is a single free column $x$ with $Y(x)=\emptyset$; these triangles are listed in compact form. For the remaining $23$ triangles ($12$ with a larger witness, $11$ without a witness) the table gives $Y(x)$ for every free column. Each of the $11$ triangles without a witness admits exactly one choice of inner points; we call the resulting seven-point sets $S_0,\dots,S_{10}$.
+
+To check an entry, draw $T$. In a free column $x$, the candidates are the integer points strictly between the lower and the upper side of $T$ at $x$, minus those in the rows of the three corners of $T$.
+
+\begin{lemma}\label{lem:sets}
+If $\Bs$ has a drawing on the $7\times 8$ grid, then after a vertical translation and the application of at most two reflections, namely $(x,y)\mapsto(6-x,y)$ and $(x,y)\mapsto(x,h-1-y)$, its point set is one of $S_0,\dots,S_{10}$, with corners as listed in Table~\ref{tab:one}.
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma$ be a drawing of $\Bs$ on the $7\times 8$ grid. By the discussion above, after a vertical translation and at most two reflections, the outer triangle of $\Gamma$ is one of $T_1,\dots,T_{80}$, and the inner vertices are candidates in the four free columns and lie in four distinct rows. By Table~\ref{tab:one}, each of the $69$ triangles with a witness admits no such choice of inner points, and each of the other $11$ admits exactly one, which gives one of the sets $S_0,\dots,S_{10}$.
+\end{proof}
+
+\subsection{Placing the Hub}
+
+Fix $S=S_k$ with corners $c_1,c_2,c_3$, and suppose that some assignment of the vertices of $\Bs$ to the points of $S$ is a drawing $\Gamma$. Let $p$ be the point of the hub.
+
+\emph{Condition (a).} For every $q\in S\setminus\{p\}$, no other point of $S$ lies on the segment $pq$. This holds because the hub is adjacent to every other vertex (Lemma~\ref{lem:rot}).
+
+If (a) holds, the six other points have distinct directions from $p$. Let $\sigma=(q_1,\dots,q_6)$ be these points in counterclockwise order around $p$. If $p$ is not a corner, the order is cyclic; we start it at the point whose direction makes the smallest counterclockwise angle in $[0,2\pi)$ with the positive $x$-axis, and read positions cyclically, so that $q_0=q_6$ and $q_7=q_1$. If $p$ is a corner, the other points lie in the angle of $T$ at $p$, which is less than $\pi$; the order then runs from one of the other two corners to the other, so that $q_1$ and $q_6$ are the other two corners.
+
+By Lemma~\ref{lem:rot}, in both cases $\sigma$ is the rotation of the hub (cut at the outer face if $p$ is a corner), so its labels follow the cycle $1,0,3,6,4,5$ in one of the two directions. The stacked vertices therefore occupy either the positions $1,3,5$ (\emph{parity~1}) or the positions $2,4,6$ (\emph{parity~2}). If $q_i$ is stacked, its neighbours on the cycle of Lemma~\ref{lem:rot} are those of the points $q_{i-1}$ and $q_{i+1}$ that exist; if $p$ is a corner and $i\in\{1,6\}$, the missing neighbour is the other end of $\sigma$.
+
+\emph{Condition (b).} For parity~1 or for parity~2, every stacked position $i$ satisfies the following.
+\begin{itemize}
+\item[(b1)] If $q_i$ is not a corner, then $q_i$ is strictly inside the triangle $p\,q_{i-1}\,q_{i+1}$.
+\item[(b2)] If $q_i$ is a corner and $p$ is not, then $q_{i-1}$ and $q_{i+1}$ are the other two corners.
+\item[(b3)] If $q_i$ and $p$ are corners, let $u$ be the neighbour of $q_i$ in $\sigma$ ($u=q_2$ if $i=1$, $u=q_5$ if $i=6$) and let $v$ be the other end of $\sigma$. Then every point of $S$ other than $p,q_i,u,v$ is strictly inside the triangle $puv$.
+\end{itemize}
+In $\Gamma$ the stacked vertices occupy the positions of one parity, and for this parity condition (b) holds by Lemma~\ref{lem:stacked}: (b1) is part~(i), (b2) is part~(ii), and (b3) is part~(iii), in which the corner $v$ must be $q_6$ or $q_1$ because $u$ is not a corner. If $p$ is a corner, exactly one of $q_1,q_6$ is stacked under each parity.
+
+Table~\ref{tab:two} in Appendix~\ref{app:tables} treats every point $p$ of every set $S_k$. For each $p$ it gives either a point that violates (a), or the order $\sigma$ together with, for each parity, a stacked position at which (b) fails.
+
+The order $\sigma$ in an entry is verified as follows. If $p$ is a corner, $\sigma$ is correct if and only if $q_1$ and $q_6$ are the other two corners and $\mathrm{or}(p,q_i,q_{i+1})>0$ for $i=1,\dots,5$; this suffices because the six directions from $p$ lie in an angle less than $\pi$, and for two points $q,r$ in such an angle, $\mathrm{or}(p,q,r)>0$ if and only if $r$ comes after $q$ counterclockwise. If $p$ is not a corner, no other point of $S$ lies in the row of $p$, so each other point lies above or below $p$; the points above $p$ have directions with angle in $(0,\pi)$, and the points below $p$ have directions with angle in $(\pi,2\pi)$. Hence $\sigma$ is correct if and only if it lists the points above $p$ first and then the points below $p$, and $\mathrm{or}(p,q_i,q_{i+1})>0$ for every two consecutive points $q_i,q_{i+1}$ ($1\le i\le 5$) that lie on the same side of $p$.
+
+A point $q$ on a segment $pr$ has $\mathrm{or}(p,r,q)=0$ and lies between $p$ and $r$. A point that is not strictly inside a triangle gives a zero or two different signs among the three values of $\mathrm{or}$ in the criterion of Section~\ref{sec:def}. A failure of (b2) is read off $\sigma$. Each entry of Table~\ref{tab:two} is thus checked by a few orientation tests.
+
+Since every point $p$ of every $S_k$ fails (a) or (b), no drawing of $\Bs$ on the $7\times 8$ grid exists. This completes the proof of Theorem~\ref{thm:main}. \qed
+
+\section{Computations}\label{sec:comp}
+
+The results in this section are computational and are not part of the proof of Theorem~\ref{thm:main}.
+
+\subsection{Verification of Theorem~\ref{thm:main}}
+
+The program \texttt{b7\_check.py} in the repository of this paper\footnote{\url{https://github.com/pidzso/ab86}} verifies Theorem~\ref{thm:main} independently of the proof in Section~\ref{sec:proof}. It uses exact integer arithmetic and tests drawings against the definition only. It confirms that the drawing of Figure~\ref{fig:drawing} is valid. A backtracking search over all placements of the vertices of $\Bs$, which assumes no embedding and uses no symmetry, finds no drawing on the $7\times 8$ grid and none on the $8\times 7$ grid, and $552$ drawings on the $7\times 9$ grid. As a control, the same search finds no drawing of the octahedron on the $6\times 6$ grid and $192$ on the $6\times 7$ grid. These numbers count labelled drawings, that is, maps from the vertex set to grid points, so two drawings that differ only by an automorphism of the graph are counted separately. Since a drawing is injective, only the identity automorphism maps a drawing to itself, and $\Bs$ has $6$ automorphisms and the octahedron $48$, so they correspond to $92$ and $4$ drawings up to relabelling. The program also regenerates Tables~\ref{tab:one} and~\ref{tab:two}, confirms that the $11$ point sets of Table~\ref{tab:one} are exactly the seven-point sets on the $7\times 8$ grid with distinct rows and columns whose convex hull is a triangle containing the other four points in its interior, up to translation and the two reflections, and checks that none of the $11\cdot 5040$ assignments of the vertices of $\Bs$ to these sets is a drawing.
+
+Theorem~\ref{thm:main} is also formalized in Lean~4 with Mathlib, in the file \texttt{B7.lean}. The formalization defines drawings with real segments, as in Section~\ref{sec:def}, and proves the theorem by an exhaustive search verified inside Lean; it does not follow the proof by hand. The file \texttt{Controls.lean} proves, for the equivalent definition of a drawing by integer tests, that the octahedron has no drawing on the $6\times 6$ grid, by a search of the same kind, and that it has one on the $6\times 7$ grid.
+
+\subsection{Triangulations without a Drawing on the \texorpdfstring{$n\times(n+1)$}{n x (n+1)} Grid}\label{sec:census}
+
+The graph $\Bs$ was found by a computer search over the triangulations with at most $10$ vertices. The folder \texttt{programs} of the repository contains two search programs, written independently of each other, that decide for a triangulation and a grid whether the triangulation has a drawing on the grid: \texttt{search1/gridsearch.py} (Python) and \texttt{search2/gosearch} (Go, with a Python reference implementation \texttt{search2/ndg.py} that visits the same search nodes). Both fix the embedding up to mirror image, which is possible because a triangulation with at least four vertices has a unique planar embedding up to reflection and the choice of the outer face~\cite{Whitney}. They try every face as the outer face, up to the automorphisms of the graph, and every position of the outer triangle, up to the symmetries of the grid, and then place the other vertices one at a time on free rows and columns, discarding a partial placement only if it violates a necessary condition for a drawing. The first program requires every $3$-cycle to keep the orientation given by the embedding and every vertex inside a $3$-cycle of the embedding to lie strictly inside its triangle. The second applies only to stacked triangulations: with respect to the chosen outer face, it requires every vertex to lie strictly inside the triangle of the face into which it is stacked, which for stacked triangulations is also sufficient. All arithmetic is exact, and every drawing found is checked against the definition of Section~\ref{sec:def}.
+
+The numbers of triangulations and of stacked triangulations with $n$ vertices, and of those among them without a drawing on the $n\times(n+1)$ grid, are as follows.
+\begin{center}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+$n$ & $7$ & $8$ & $9$ & $10$ & $11$ & $12$ & $13$ & $14$\\ \hline
+triangulations & $5$ & $14$ & $50$ & $233$ & $1249$ & $7595$ & & \\
+\quad without a drawing on the $n\times(n+1)$ grid & $1$ & $1$ & $1$ & $4$ & $10$ & $39$ & & \\
+stacked triangulations & $3$ & $7$ & $24$ & $93$ & $434$ & $2110$ & $11002$ & $58713$\\
+\quad without a drawing on the $n\times(n+1)$ grid & $1$ & $1$ & $1$ & $4$ & $9$ & $35$ & $159$ & $753$
+\end{tabular}
+\end{center}
+The first program decided all triangulations with at most $12$ vertices and the stacked triangulations with $13$ vertices, the second all stacked triangulations with at most $14$ vertices. For $n\le 13$ the two programs enumerate the same number of stacked triangulations, and their stacked triangulations without a drawing on the $n\times(n+1)$ grid coincide up to isomorphism. The five triangulations without such a drawing that are not stacked were also decided by the first program without symmetry reduction, with the same result.
+
+Every triangulation with at most $6$ vertices has a drawing on the $n\times(n+1)$ grid, so $\Bs$ is the only triangulation with at most $7$ vertices that has none, and all triangulations with at most $10$ vertices without such a drawing are stacked. The smallest one that is not stacked has $11$ vertices: it is obtained from the pentagonal bipyramid, the triangulation with $7$ vertices and degrees $5,5,4,4,4,4,4$, by stacking a vertex in each of the four faces around one vertex of degree~$4$ (its edge list is in the repository). It does not contain $\Bs$ as a subgraph. Every stacked triangulation with at most $11$ vertices without a drawing on the $n\times(n+1)$ grid contains $\Bs$; of those with $12$, $13$ and $14$ vertices, $2$, $12$ and $45$ do not.
+
+Every triangulation with at most $12$ vertices and every stacked triangulation with at most $14$ vertices has a drawing on the $n\times(n+2)$ grid and one on the $(n+1)\times(n+1)$ grid. Hence none of these graphs needs $2n+3$ grid lines.
+
+\section{Plane Graphs}\label{sec:plane}
+
+In this section the outer face is prescribed. We give an upper bound for the cube of a path (Theorem~\ref{thm:upper}), report computations showing that the bound is attained for $n\le 18$, and conjecture that it is attained for every $n$ (Conjecture~\ref{conj:nested}); none of this is used in the proof of Theorem~\ref{thm:main}. Let $G$ be a triangulation with at least three vertices, and let $F$ be a $3$-cycle of $G$ that bounds a face of a planar embedding of $G$. A \emph{drawing of $G$ with outer face $F$} is a drawing of $G$ whose outer face is bounded by $F$. By Whitney's theorem~\cite{Whitney}, choosing $F$ as the outer face determines the plane graph up to reflection, and the reflection $(x,y)\mapsto(w-1-x,y)$ maps drawings on the $w\times h$ grid to drawings on the same grid. The proof of Lemma~\ref{lem:faces}(i) and~(ii) uses only that $\Bs$ is a triangulation with at least four vertices. Hence in every drawing of a triangulation with at least four vertices, every face is bounded by a $3$-cycle, and the outer face is the exterior of a non-degenerate triangle that contains all other vertices strictly inside.
+
+For $n\ge 3$ let $P_n^3$, the cube of the path with $n$ vertices, be the graph with vertices $0,\dots,n-1$ in which $i$ and $j$ are adjacent if and only if $1\le|i-j|\le 3$. It is a stacked triangulation: it arises from the triangle $012$ by stacking, for $j=3,\dots,n-1$ in turn, the vertex $j$ in the face $(j-3)(j-2)(j-1)$, which for $j\ge 4$ is one of the three faces created when $j-1$ was stacked. We call $012$ and $(n-3)(n-2)(n-1)$ the \emph{end triangles}; the automorphism $j\mapsto n-1-j$ exchanges them. For $n=3k$, the graph $P_n^3$ with outer face $012$ is a nested-triangle graph in the sense of Biedl and Pennarun~\cite[Section~2.3]{BP}: the triangles $\{3i,3i+1,3i+2\}$ for $0\le i<k$ are joined by the paths $0,3,6,\dots$, $1,4,7,\dots$ and $2,5,8,\dots$, the outer face is the first triangle, and each of the three quadrilaterals between the triangles $i$ and $i+1$ carries one diagonal, namely $\{3i+1,3i+3\}$, $\{3i+2,3i+3\}$ and $\{3i+2,3i+4\}$.
+
+A sequence $p_0,\dots,p_{n-1}$ of points of $\mathbb{Z}^2$ is \emph{nested} if the points have distinct $x$-coordinates and distinct $y$-coordinates, $p_0$, $p_1$, $p_2$ are not collinear, and $p_j$ is strictly inside the triangle $p_{j-3}p_{j-2}p_{j-1}$ for $3\le j\le n-1$. It \emph{spans} $(\max x-\min x+1)+(\max y-\min y+1)$ grid lines, the number of columns plus the number of rows of its bounding box.
+
+\begin{lemma}\label{lem:nested}
+Let $n\ge 3$, and let the map $j\mapsto p_j$ place the vertices of $P_n^3$ on points of a grid. It is a drawing with outer face $012$ if and only if $p_0,\dots,p_{n-1}$ is a nested sequence. Hence the least number of grid lines of a grid on which $P_n^3$ has a drawing with outer face $012$ is the least number of grid lines spanned by a nested sequence of $n$ points.
+\end{lemma}
+
+\begin{proof}
+For $n=3$ both statements say that $p_0,p_1,p_2$ are three non-collinear points with distinct coordinates, so let $n\ge 4$.
+
+Suppose that the sequence is nested. Let $\mathcal{F}_3=\{012\}$, and for $3\le j\le n-1$ let $\mathcal{F}_{j+1}$ arise from $\mathcal{F}_j$ by replacing $(j-3)(j-2)(j-1)$ with $(j-3)(j-2)j$, $(j-2)(j-1)j$ and $(j-3)(j-1)j$; by induction, $(j-3)(j-2)(j-1)\in\mathcal{F}_j$. Let $\Gamma_j$ be the placement of the subgraph induced by $0,\dots,j-1$. We show by induction on $j$ that $\Gamma_j$ is a planar straight-line drawing that lies in the closed triangle $p_0p_1p_2$, and that the interiors of the triangles $p_ap_bp_c$ for $abc\in\mathcal{F}_j$ are pairwise disjoint and contain no point of $\Gamma_j$. This is clear for $j=3$. For the induction step, the point $p_j$ is strictly inside the triangle $\Delta=p_{j-3}p_{j-2}p_{j-1}$, whose interior contains no point of $\Gamma_j$. The three segments from $p_j$ to the corners of $\Delta$ lie in the interior of $\Delta$ except for their endpoints at the corners. So they meet the edges of $\Gamma_j$ only at these corners, contain no vertex in their relative interiors, meet each other only at $p_j$, and divide the interior of $\Delta$ into the interiors of the three new triangles of $\mathcal{F}_{j+1}$ and the three segments without their endpoints at the corners of $\Delta$. This proves the claim for $j+1$. Since the points have distinct coordinates, $\Gamma_n$ is a drawing. It lies in the triangle $p_0p_1p_2$, whose sides are edges, so its outer face is bounded by $012$.
+
+Conversely, let $\Gamma$ be a drawing with outer face $012$. Its points have distinct coordinates, and by Lemma~\ref{lem:faces}(ii) for triangulations, $p_0p_1p_2$ is a non-degenerate triangle and $p_3$ lies strictly inside it, which is the condition on $p_3$. We use that a segment from a point strictly inside a triangle to a point that is not strictly inside it contains a point of a side of the triangle. Let $4\le j\le n-1$ and suppose that $p_{j-1}$ is strictly inside $\Delta'=p_{j-4}p_{j-3}p_{j-2}$; for $j=4$ this was just shown. Any two of the vertices $j-4,\dots,j-1$ are adjacent, and $j$ is adjacent to $j-3$, $j-2$ and $j-1$. The segments from $p_{j-1}$ to the corners of $\Delta'$ are edges; they divide the interior of $\Delta'$ into the interiors of $\Delta=p_{j-3}p_{j-2}p_{j-1}$, $\Delta_1=p_{j-4}p_{j-2}p_{j-1}$ and $\Delta_2=p_{j-4}p_{j-3}p_{j-1}$ and the three segments without their endpoints at the corners of $\Delta'$. If $p_j$ were not strictly inside $\Delta'$, the edge from $p_{j-1}$ to $p_j$ would contain a point of a side of $\Delta'$, an edge with end vertices among $j-4,j-3,j-2$; two edges without a common end vertex would meet. So $p_j$ is strictly inside $\Delta'$, and it lies on none of the three segments, which are edges not incident to $j$. If $p_j$ were strictly inside $\Delta_1$, the edge from $p_j$ to $p_{j-3}$ (a corner of $\Delta'$, hence not strictly inside $\Delta_1\subseteq\Delta'$) would contain a point of a side of $\Delta_1$, an edge with end vertices among $j-4,j-2,j-1$; if $p_j$ were strictly inside $\Delta_2$, the edge from $p_j$ to $p_{j-2}$ would in the same way meet an edge with end vertices among $j-4,j-3,j-1$. Both contradict planarity, so $p_j$ is strictly inside $\Delta$, which is the condition on $p_j$ and the assumption for $j+1$. By induction on $j$ the sequence is nested.
+\end{proof}
+
+For $n=3k$ the following theorem is the case $P_n^3$ of~\cite[Theorem~5]{BP}; it extends this case to all $n$.
+
+\begin{theorem}\label{thm:upper}
+For every $n\ge 3$, the graph $P_n^3$ has a drawing with outer face $012$ on the $n\times(n+\lfloor n/3\rfloor-1)$ grid. Hence $2n+\lfloor n/3\rfloor-1$ grid lines suffice for this outer face.
+\end{theorem}
+
+\begin{proof}
+Write $n=3k+r$ with $k\ge 1$ and $r\in\{0,1,2\}$, and let $A=k+r$, $C=n-1$ and $M=4k+r-2$; then $C-A=2k-1$, $M-A=3k-2$ and $M-C=k-1$. Let
+\begin{gather*}
+u_i=(i,i)\quad(0\le i\le k+r-1),\\
+v_i=(C-i,\,A+i),\qquad w_i=(A+i,\,M-2i)\quad(0\le i\le k-1),
+\end{gather*}
+and let $p_0,\dots,p_{n-1}$ be the sequence
+\[
+u_0,v_0,w_0,\;u_1,v_1,w_1,\;\dots,\;u_{k-1},v_{k-1},w_{k-1},\;u_k,\dots,u_{k+r-1}.
+\]
+By Lemma~\ref{lem:nested} it suffices to show that this sequence is nested and lies on the $n\times(n+k-1)$ grid.
+
+The points $u_i$ use the columns $0,\dots,A-1$, the points $w_i$ the columns $A,\dots,A+k-1$, and the points $v_i$ the columns $C-k+1,\dots,C$, where $C-k+1=A+k$; so every column $0,\dots,n-1$ is used exactly once. The points $u_i$ use the rows $0,\dots,A-1$, the points $v_i$ the rows $A,\dots,A+k-1$, and the points $w_i$ the rows $A+k,A+k+2,\dots,A+3k-2=M$. These rows are distinct, and $M=n+k-2$.
+
+For a triangle $abc$ with $\mathrm{or}(a,b,c)>0$, a point $q$ is strictly inside $abc$ if and only if $\mathrm{or}(a,b,q)$, $\mathrm{or}(b,c,q)$ and $\mathrm{or}(c,a,q)$ are positive (Section~\ref{sec:def}). The following values are direct computations.
+
+(a) For $0\le i\le k-1$, $\mathrm{or}(u_i,v_i,w_i)=(C-2i)(M-3i)-A^2>0$, since $C-2i\ge A+1$ and $M-3i\ge A+1$. In particular $p_0,p_1,p_2$ are not collinear.
+
+(b) For $0\le i\le k-1$ with $i+1\le k+r-1$, the point $u_{i+1}$ is strictly inside $u_iv_iw_i$:
+\begin{gather*}
+\mathrm{or}(u_i,v_i,u_{i+1})=C-A-2i\ge 1,\qquad \mathrm{or}(w_i,u_i,u_{i+1})=M-A-3i\ge 1,\\
+\mathrm{or}(v_i,w_i,u_{i+1})=(C-A-2i)(A-1)+(M-A-3i)(C-2i-1)>0,
+\end{gather*}
+since $C-A-2i=2(k-i)-1$, $M-A-3i=3(k-i)-2$ and $C-2i-1\ge A$ are positive.
+
+(c) For $0\le i\le k-2$, the point $v_{i+1}$ is strictly inside $v_iw_iu_{i+1}$, which is positively oriented by~(b):
+\begin{gather*}
+\mathrm{or}(v_i,w_i,v_{i+1})=M-C-i=k-1-i\ge 1,\\
+\mathrm{or}(u_{i+1},v_i,v_{i+1})=C+A-2i-2>0,\\
+\mathrm{or}(w_i,u_{i+1},v_{i+1})=(A-1)\cdot 3(k-1-i)+(M-3i-1)\cdot 2(k-1-i)>0.
+\end{gather*}
+
+(d) For $0\le i\le k-2$, the point $w_{i+1}$ is strictly inside $w_iu_{i+1}v_{i+1}$, which is positively oriented by~(c): $\mathrm{or}(u_{i+1},v_{i+1},w_{i+1})>0$ by~(a), and
+\[
+\mathrm{or}(w_i,u_{i+1},w_{i+1})=2A+M-3i-3>0,\qquad \mathrm{or}(v_{i+1},w_i,w_{i+1})=k-1-i\ge 1.
+\]
+
+(e) If $r=2$, then $v_{k-1}=(2k+2,2k+1)$, $w_{k-1}=(2k+1,2k+2)$, $u_k=(k,k)$ and $u_{k+1}=(k+1,k+1)$, and $u_{k+1}$ is strictly inside $v_{k-1}w_{k-1}u_k$: $\mathrm{or}(v_{k-1},w_{k-1},u_k)=2k+3$, $\mathrm{or}(v_{k-1},w_{k-1},u_{k+1})=2k+1$, $\mathrm{or}(w_{k-1},u_k,u_{k+1})=1$ and $\mathrm{or}(u_k,v_{k-1},u_{k+1})=1$.
+
+For $3\le j\le n-1$, the condition on $p_j$ is~(b) if $j=3(i+1)$, (c) if $j=3(i+1)+1\le 3k-2$, (e) if $j=3k+1$, and~(d) if $j=3(i+1)+2$. So the sequence is nested.
+\end{proof}
+
+For $n=3k$ the grid of Theorem~\ref{thm:upper} is the $n\times(\frac43 n-1)$ grid on which Biedl and Pennarun draw every nested-triangle graph~\cite[Theorem~5]{BP}, and the drawing in the proof is theirs, translated by $(-1,-1)$ and with indices shifted by one. For $n\le 5$ the bound $2n+\lfloor n/3\rfloor-1$ equals $2n$ and is therefore optimal. For $6\le n\le 8$ it equals $2n+1$, and it is optimal because $P_n^3$ has no drawing with outer face $012$ on the $n\times n$ grid, the only grid with $2n$ grid lines that can carry a drawing: by the theorem of Auber et al., a triangulation with a drawing on the $n\times n$ grid is a tower graph $K_2+P_{n-2}$, and the two vertices of $K_2$, which are adjacent to all others, lie on the outer face~\cite[Theorem~1]{ABDP}; for $n\ge 6$ at most one of the vertices $0,1,2$ of $P_n^3$ is adjacent to all others. For $n\ge 9$ the lower bound is known only from computations: those listed below, which also cover $6\le n\le 8$, and, for $n=9$, the Lean formalization described after them. The listed computations were made with the programs of Section~\ref{sec:census} run with $012$ as the only outer face, and with the program \texttt{pn3/exact\_search.py}.
+\begin{itemize}
+\item For $6\le n\le 15$, both search programs find that $P_n^3$ has no drawing with outer face $012$ on any grid with fewer than $2n+\lfloor n/3\rfloor-1$ grid lines, and a drawing on a grid with that many.
+\item For $n\le 18$, the program \texttt{exact\_search.py} finds that every nested sequence of $n$ points spans at least $2n+\lfloor n/3\rfloor-1$ grid lines. It goes through the grids in order of increasing number of grid lines, starting from the value for $n-1$, which is a lower bound because all points lie in the first triangle, so that deleting the last point leaves a nested sequence that spans the same lines. It puts a corner of the first triangle at a corner of the grid, and tries every point on a free row and a free column strictly inside the current triangle. It discards a partial sequence if the current triangle has fewer free columns or free rows strictly between its extreme coordinates than points remain, or if the points from $p_j$ on, which form a nested sequence spanning the lines of the triangle $p_jp_{j+1}p_{j+2}$, span fewer lines than the value already computed for their number. An unpruned search over all sequences confirms its counts for $n=6,7$ (\texttt{pn3/check\_construction.py}).
+\item With the outer face free, both search programs find that $P_6^3$ has a drawing on the $6\times 6$ grid, and that for $7\le n\le 13$ the graph $P_n^3$ has a drawing on the $n\times(n+1)$ grid but none on the $n\times n$ grid. For $n\ge 7$ the absence of a drawing on the $n\times n$ grid also follows from~\cite[Theorem~1]{ABDP}, since $P_n^3$ then has at most one vertex adjacent to all others; $P_6^3$ is a tower graph.
+\end{itemize}
+By Lemma~\ref{lem:nested}, the plane graph $P_n^3$ with an end triangle as outer face therefore needs exactly $2n+\lfloor n/3\rfloor-1$ grid lines for $3\le n\le 18$: its excess over $2n$ grows by one every three vertices, to $4$ at $n=15$ and $5$ at $n=18$. Lemma~\ref{lem:nested}, Theorem~\ref{thm:upper} for every $n\ge 3$, and the lower bound $2n+\lfloor n/3\rfloor-1$ for $3\le n\le 9$ are also formalized in Lean~4, in the file \texttt{PN3.lean}, where, as faces are not formalized, a drawing with outer face $012$ is defined as a drawing in which every other vertex lies strictly inside the triangle $012$ (this is equivalent: one direction is Lemma~\ref{lem:faces}(ii) for triangulations, and conversely such a drawing lies in the closed triangle $012$, whose sides are edges); the lower bounds are proved there by an exhaustive search verified inside Lean. As a planar graph, with the outer face free, $P_n^3$ needs exactly $2n+1$ grid lines for $7\le n\le 13$. The bound of Theorem~\ref{thm:main}, by contrast, holds for every choice of the outer face of $\Bs$.
+
+\begin{conjecture}\label{conj:nested}
+For every $n\ge 3$, every nested sequence of $n$ points spans at least $2n+\lfloor n/3\rfloor-1$ grid lines. Equivalently, the graph $P_n^3$ with outer face $012$ needs $2n+\lfloor n/3\rfloor-1$ grid lines.
+\end{conjecture}
+
+Biedl and Pennarun conjectured that the $n\times(\frac43 n-1)$ grid is optimal for nested-triangle graphs among drawings of width $n$~\cite[Section~4]{BP}; in~\cite[Section~2.3]{BP} they conjecture more strongly that this height is minimum among all non-aligned straight-line drawings, which Conjecture~\ref{conj:nested} does not imply. For $n=3k$, Conjecture~\ref{conj:nested} says that $P_n^3$ with outer face $012$ has no drawing with fewer than $2n+k-1$ grid lines, so a drawing of width $n$ has height at least $n+k-1=\frac43 n-1$. Conjecture~\ref{conj:nested} thus implies their width-$n$ conjecture for this nested-triangle graph, and the computations confirm it for $n\le 18$. Auber et al.\ remarked that there was no evidence that a constant number of empty rows and columns would not suffice for plane graphs~\cite[Section~6]{ABDP}. A drawing of $P_n^3$ on a grid with $2n+e$ grid lines has $e$ empty rows and columns. For the plane graph $P_n^3$ with outer face $012$, the least such $e$ grows with $n$ at least up to $n=18$, and Theorem~\ref{thm:upper} shows that $e=\lfloor n/3\rfloor-1$ suffices. Conjecture~\ref{conj:nested} would show that no constant suffices for plane graphs.
+
+\section{Open Questions}\label{sec:open}
+
+It is open whether some planar graph needs $2n+3$ grid lines. A single example such as $\Bs$ gives no asymptotic bound. Biedl and Pennarun note that taking several copies of the octahedron does not obviously give a graph that needs more grid lines, because the property of having a rook-drawing is not closed under taking subgraphs: added vertices can use up grid lines that a drawing of a subgraph leaves empty~\cite[Section~4]{BP}. The same obstacle arises for $\Bs$. A drawing of a graph $G$ restricts to a drawing of every subgraph $H$ on the bounding box of $H$, and this box has at least as many grid lines as $H$ needs; but the rows and columns of the box that carry no vertex of $H$ may carry vertices of $G-H$, so the empty lines that $H$ forces need not be empty in the drawing of $G$. Copies of $\Bs$ placed side by side can fill each other's empty lines, and a copy stacked into a face of the rest of the graph lies inside the bounding box of that rest. Stacking further does not raise the bound in the next case either: the graph with $16$ vertices obtained from $\Bs$ by stacking a vertex in each face other than $134$ (the Apollonian network of depth $3$; $\Bs$ is the one of depth $2$) has no drawing on the $16\times 16$ grid, but for three of its six classes of faces under automorphisms it has a drawing with that outer face on the $16\times 17$ grid, while for the other three it needs $2n+2$ grid lines (both programs of Section~\ref{sec:census}, run with a fixed outer face). It is open whether there is a constant $c$ such that every planar graph has a drawing on a grid with at most $2n+c$ grid lines. For plane graphs, with the embedding fixed, Conjecture~\ref{conj:nested} would exclude such a constant. It is also open whether every stacked triangulation has a drawing on the $n\times(n+2)$ grid; $\Bs$ is a stacked triangulation and has one, and by Section~\ref{sec:census} so has every stacked triangulation with at most $14$ vertices. The choice of the outer face matters here: the plane graph $P_n^3$ with outer face $012$ has no drawing on the $n\times(n+2)$ grid for $12\le n\le 18$ (Section~\ref{sec:plane}).
+
+\appendix
+\section{Tables}\label{app:tables}
+
+\paragraph{Table~\ref{tab:one}.} The triangles $T_1,\dots,T_{35}$ have $h=7$ and $T_{36},\dots,T_{80}$ have $h=8$; within each group they are ordered lexicographically by $c_2$ and then by $c_3$. Each triangle has the corners $c_1=(0,0)$, $c_2$ (with $1\le x\le 5$) and $c_3$ (with $x=6$). A full entry gives $T_j$, $h$, $c_2$, $c_3$, the sets $Y(x)$ written as ``$x$: rows'', and either a witness $K$ with $R=\bigcup_{x\in K}Y(x)$ or the unique choice of inner points, which defines $S_k$. The triangles whose witness is a single free column $x$ with $Y(x)=\emptyset$ follow the table as entries ``$T_j$: $c_2$ $c_3$ $x$''; for each, the witness is $K=\{x\}$ with $R=\emptyset$.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\rawinput table1.tex
+}
+
+\paragraph{Table~\ref{tab:two}.} For each set $S_k$ the first line gives its corners and inner points, and the line marked (a) lists the points $p$ that violate condition~(a), each with a point $q$ on a segment $pr$, written $q\in pr$. The remaining points $p$ follow, with the order $\sigma$ and, for parity~1 and parity~2, the condition that fails. Corners are marked with $^*$. The entry $q\notin abc$ means that $q$ is not strictly inside the triangle $abc$; for (b1) and (b3), $a=p$. An entry for (b2) of the form ``corner $c$ between'' two points means that these two points, the neighbours of the corner $c$ in $\sigma$, are not the other two corners.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabletwowidth}{\textwidth}
+\begin{longtable}{@{}>{\raggedright}p{1.1cm}>{\raggedright}p{4.4cm}>{\raggedright}p{\dimexpr(\textwidth-5.5cm-6\tabcolsep)/2\relax}>{\raggedright\arraybackslash}p{\dimexpr(\textwidth-5.5cm-6\tabcolsep)/2\relax}@{}}
+\caption{Every position $p$ of the hub, vertex $2$, in every set $S_k$ fails condition~(a) or~(b).}\label{tab:two}\\
+$p$ & order $\sigma$ & parity 1 & parity 2\\ \hline
+\endfirsthead
+$p$ & order $\sigma$ & parity 1 & parity 2\\ \hline
+\endhead
+\rawinput table2.tex
+\end{longtable}
+}
+
+\begin{credits}
+\subsubsection{\ackname} Bal\'azs Pej\'o was supported by the J\'anos Bolyai Research Scholarship of the Hungarian Academy of Sciences.
+
+\subsubsection{\discintname} The author declares no competing interests.
+
+\subsubsection{Data Availability.} The repository \url{https://github.com/pidzso/ab86} contains the program \texttt{b7\_check.py} with the generated tables, the Lean files \texttt{B7.lean}, \texttt{PN3.lean} and \texttt{Controls.lean} with their build log, and the folder \texttt{programs} with the two search programs, the census and plane-graph scripts and the result data of Sections~\ref{sec:comp}, \ref{sec:plane} and~\ref{sec:open}; README files describe how to run each part.
+\end{credits}
+
+\begin{thebibliography}{9}
+\bibitem{AB} Alamdari, S., Biedl, T.: Planar open rectangle-of-influence drawings with non-aligned frames. In: Graph Drawing, 19th International Symposium (GD 2011). Springer (2012)
+\bibitem{ABDP} Auber, D., Bonichon, N., Dorbec, P., Pennarun, C.: Rook-drawings of plane graphs. Journal of Graph Algorithms and Applications (2017)
+\bibitem{BP} Biedl, T., Pennarun, C.: Non-aligned drawings of planar graphs. Journal of Graph Algorithms and Applications (2017)
+\bibitem{FPP} de Fraysseix, H., Pach, J., Pollack, R.: How to draw a planar graph on a grid. Combinatorica (1990)
+\bibitem{Diestel} Diestel, R.: Graph Theory, 5th edn. Springer (2017)
+\bibitem{Schnyder} Schnyder, W.: Embedding planar graphs on the grid. In: Proceedings of the First Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 1990). SIAM (1990)
+\bibitem{Whitney} Whitney, H.: Congruent graphs and the connectivity of graphs. American Journal of Mathematics (1932)
+\end{thebibliography}
+
+\end{document}
