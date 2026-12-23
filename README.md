@@ -62,3 +62,7 @@ All commands are run from this folder. `search1` is `programs/search1/gridsearch
 ## Lean formalization
 
 The folder `lean/` contains three Lean 4 files with Mathlib. `B7.lean` proves Theorem 1: no drawing of B7 on the 7 x 8 and 8 x 7 grids, a drawing on 7 x 9, and at least 16 grid lines for every drawing, for a definition of drawing by real closed segments and an equivalent one by integer tests; the non-existence is proved by an exhaustive search whose completeness is proved in Lean and which is evaluated by the Lean kernel, and the lemmas and tables of Section 3 are not formalized. `PN3.lean` proves Lemma 5, Theorem 2 for every n >= 3, and the exact value 2n + floor(n/3) - 1 for 3 <= n <= 9, where a drawing with outer face 012 is a drawing in which every other vertex lies strictly inside the triangle 012. `Controls.lean` proves the statements on the octahedron and gives drawings on the n x (n+1) grid for the listed triangulations with at most 8 vertices. `lean/README.md` gives the definitions, the theorem statements, what is not formalized, the versions and the commands that check the files.
+
+## License
+
+The programs, their data and the Lean files are under the MIT license (`LICENSE`). The paper is not covered by it.
