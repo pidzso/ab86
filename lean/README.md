@@ -1,10 +1,10 @@
 # Lean 4 formalization for "A Planar Graph That Needs 2n+2 Grid Lines in a Non-Aligned Drawing"
 
-Three Lean files check Theorem 1, Lemma 5 and Theorem 2 of the paper, the lower bounds of Section 5 for the cube of a path with 6 to 9 vertices, and the small cases of Sections 4.1 and 4.2. Each file is self-contained (it imports only Mathlib). The compiler output of each file is in `build.log`.
+Three Lean files check Theorem 1, Lemma 5 and Theorem 2 of the paper, the lower bounds of Section 5 for the cube of a path with 6 to 9 vertices, and the small cases of Sections 4.1 and 4.2. Each file is self-contained (it imports only Mathlib).
 
 ## What is proved
 
-All statements below are accepted by the Lean kernel; each depends on no axioms other than `propext`, `Classical.choice` and `Quot.sound` (see `build.log`).
+All statements below are accepted by the Lean kernel; each depends on no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
 
 | Lean name | Paper | Meaning |
 |---|---|---|
@@ -83,14 +83,13 @@ lake env lean F/PN3.lean
 lake env lean F/Controls.lean
 ```
 
-Expected: exit status 0, no errors or warnings, and only `#print axioms` lines, each listing `[propext, Classical.choice, Quot.sound]` or no axioms. The files contain no `sorry`, no `admit`, no `axiom` declaration, no `native_decide` and no `unsafe` code; finite computations use `decide +kernel`, which asks the Lean kernel to evaluate a decision procedure and adds no axiom. The option `Elab.async false` in each file makes Lean check the theorems one after the other, which keeps the memory use low. Wall times and peak memory of the recorded runs are in `build.log`.
+Expected: exit status 0, no errors or warnings, and only `#print axioms` lines, each listing `[propext, Classical.choice, Quot.sound]` or no axioms. The files contain no `sorry`, no `admit`, no `axiom` declaration, no `native_decide` and no `unsafe` code; finite computations use `decide +kernel`, which asks the Lean kernel to evaluate a decision procedure and adds no axiom. The option `Elab.async false` in each file makes Lean check the theorems one after the other, which keeps the memory use low.
 
 ## Files
 
 - `B7.lean`: Theorem 1.
 - `PN3.lean`: Lemma 5, Theorem 2, and the lower bounds for P_n^3 with outer face 012, 3 <= n <= 9.
 - `Controls.lean`: the octahedron on the 6x6 and 6x7 grids, and drawings of the triangulations with at most 8 vertices on the n x (n+1) grid.
-- `build.log`: compiler output of each file, with its SHA-256, the command, exit status, wall time and peak memory.
 - `README.md`: this file.
 
 Each of `PN3.lean` and `Controls.lean` begins with an unchanged copy of the definitions of `B7.lean` and of the general lemmas it uses (namespace `Grid` instead of `B7`; `Controls.lean` omits the real-segment part), so that each file can be checked on its own.
